@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пори року</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="spacer"></div>
+
+<div class="season-card">
+    <div class="text-content">
+        <h1 id="h1">Літо</h1>
+        <p id="season">Літо — дарує найтепліші дні, наповнені яскравим сонячним світлом та безтурботністю. Це ідеальний час для відпочинку на природі та насолоди довгими теплими вечорами.</p>
+    </div>
+    <div class="image-container">
+        <img id="myImage" src="https://i.ibb.co/B5SK9JQ4/highly-detailed-8k-resolution-ma-202607191949.jpg" alt="Літо">
+    </div>
+</div>
+
+<div class="controls-container">
+    <button id="btn-spring" onclick="spring()">Весна</button>
+    <button id="btn-summer" class="active" onclick="summer()">Літо</button>
+    <button id="btn-autumn" onclick="autumn()">Осінь</button>
+    <button id="btn-winter" onclick="winter()">Зима</button>
+</div>
+
+<div class="author-text">Автор: pitacuto</div>
+
+<script>
+    function setActive(activeId) {
+        document.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(activeId).classList.add('active');
+    }
+
+    function updateContent(title, text, img) {
+        document.getElementById("h1").innerHTML = title;
+        document.getElementById("season").innerHTML = text;
+        document.getElementById("myImage").src = img;
+    }
+
+    function spring(){
+        document.body.style.background = "linear-gradient(to bottom, #90EE90, #ffffff)";
+        updateContent("Весна", "Весна — це час, коли природа прокидається від сну, а все навколо наповнюється новим життям. Галявини вкриваються першими яскравими квітами, даруючи відчуття свіжості.", 
+        "https://i.postimg.cc/d0g6Vs76/highly-detailed-8k-resolution-ma-202607191954.jpg");
+        setActive('btn-spring');
+    }
+
+    function summer(){
+        document.body.style.background = "linear-gradient(to bottom, #87CEEB, #ffffff)";
+        updateContent("Літо", "Літо — дарує найтепліші дні, наповнені яскравим сонячним світлом та безтурботністю. Це ідеальний час для відпочинку на природі та насолоди довгими теплими вечорами.", 
+        "https://i.postimg.cc/PJS8Ny3t/highly-detailed-8k-resolution-ma-202607191949.jpg");
+        setActive('btn-summer');
+    }
+
+    function autumn(){
+        document.body.style.background = "linear-gradient(to bottom, #CD853F, #ffffff)";
+        updateContent("Осінь", "Осінь — перетворює парки на справжні картини, розфарбовуючи листя в золоті та багряні кольори. Це затишна пора, коли приємно гуляти під шурхіт опалого листя.", 
+        "https://i.postimg.cc/9QKZGxWz/highly-detailed-8k-resolution-ma-202607191957.jpg");
+        setActive('btn-autumn');
+    }
+
+    function winter(){
+        document.body.style.background = "linear-gradient(to bottom, #001f3f, #ffffff)";
+        updateContent("Зима", "Зима — вкриває землю пухнастою білою ковдрою, перетворюючи світ на справжню казку. Морозне повітря та блискучий сніг створюють неповторну магічну атмосферу.", 
+        "https://i.postimg.cc/B6cFf42L/highly-detailed-8k-resolution-ma-202607191956.jpg");
+        setActive('btn-winter');
+    }
+</script>
+</body>
+</html>
